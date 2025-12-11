@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+<h2>Welcome {{ user.username }} (Credits Left: {{ commands_left }})</h2>
+
+<form action="/submit_command/" method="post">
+    Command: <input type="text" name="command" required>
+    <button type="submit">Submit</button>
+</form>
+
+<h3>Command History</h3>
+<table>
+    <tr>
+        <th>Command</th>
+        <th>Status</th>
+        <th>Reason</th>
+        <th>Timestamp</th>
+    </tr>
+    {% for c in commands %}
+    <tr>
+        <td>{{ c.command_text }}</td>
+        <td>{{ c.status }}</td>
+        <td>{{ c.reason }}</td>
+        <td>{{ c.created_at.strftime("%Y-%m-%d %H:%M:%S") }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% if user.role == 'admin' %}
+<a href="/admin/">Admin Dashboard</a>
+{% endif %}
+</body>
+</html>

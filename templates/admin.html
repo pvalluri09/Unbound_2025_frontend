@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Admin Dashboard</title>
+    <style>
+        table { border-collapse: collapse; width: 100%; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { background: #eee; }
+    </style>
+</head>
+<body>
+<h2>Admin Dashboard</h2>
+
+<h3>Existing Rules</h3>
+<table>
+    <tr><th>Pattern</th><th>Action</th></tr>
+    {% for r in rules %}
+    <tr><td>{{ r.pattern }}</td><td>{{ r.action }}</td></tr>
+    {% endfor %}
+</table>
+
+<h3>Add New Rule</h3>
+<form action="/add_rule/" method="post">
+    Pattern: <input type="text" name="pattern" required>
+    Action:
+    <select name="action">
+        <option value="AUTO_ACCEPT">AUTO_ACCEPT</option>
+        <option value="AUTO_REJECT">AUTO_REJECT</option>
+    </select>
+    <button type="submit">Add Rule</button>
+</form>
+</body>
+</html>
